@@ -30,7 +30,10 @@ function PageViewer(props: FrontPageQuery) {
   const query = useHnPage(props, {
     refetchInterval: liveUpdates ? LIVE_UPDATE_INTERVAL_MS : false,
   });
-  const [sortValue, setSortValue] = useState(SortOption.byPoints);
+  // the "newest" page is ordered by the api already, don't reorder it
+  const [sortValue, setSortValue] = useState(
+    props.tag === "newest" ? SortOption.unsorted : SortOption.byPoints
+  );
   const sorted = useFrontPageSort(query.data, sortValue);
   const { patchQueryParams } = useSetUrlQueryParams();
   if (query.isLoading) {
@@ -42,8 +45,8 @@ function PageViewer(props: FrontPageQuery) {
   if (!query.data || !sorted) {
     return <div>No data?...</div>;
   }
-  const isNotFrontPage = props.tag !== "front_page";
-  const dateButtons = isNotFrontPage && (
+  const hasDate = props.tag === "show_hn" || props.tag === "ask_hn";
+  const dateButtons = hasDate && (
     <DateButtons
       date={props.date}
       onClickYesterday={() => {
@@ -87,7 +90,7 @@ function PageViewer(props: FrontPageQuery) {
               />
             }
           />
-          {isNotFrontPage && (
+          {hasDate && (
             <OptionRow
               label="Date"
               option={
@@ -105,7 +108,7 @@ function PageViewer(props: FrontPageQuery) {
               }
             />
           )}
-          {isNotFrontPage && <OptionRow label="" option={dateButtons} />}
+          {hasDate && <OptionRow label="" option={dateButtons} />}
         </tbody>
       </table>
     </div>
@@ -187,6 +190,9 @@ function useFrontPageSort(
 ): StoryFrontPageJson | undefined {
   if (!data) {
     return undefined;
+  }
+  if (sortValue === SortOption.unsorted) {
+    return data;
   }
   const sortFn =
     sortValue === SortOption.byPoints ? sortByPoints : sortByComments;

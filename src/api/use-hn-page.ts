@@ -3,12 +3,17 @@ import { Time } from "@/components/time";
 import { useQuery } from "react-query";
 
 type ApiFrontTag = "front_page";
-// TODO need to use "search_by_date" output
+type ApiNewestTag = "newest";
 type ApiOtherTags = "show_hn" | "ask_hn";
 
 export type FrontPageQuery =
   | {
       tag: ApiFrontTag;
+      pageSize: string;
+      page: string;
+    }
+  | {
+      tag: ApiNewestTag;
       pageSize: string;
       page: string;
     }
@@ -37,6 +42,9 @@ export function useHnPage(
 function getQueryKey(query: FrontPageQuery): string {
   if (query.tag === "front_page") {
     return `front_page_${query.pageSize}_${query.page}`;
+  }
+  if (query.tag === "newest") {
+    return `newest_${query.pageSize}_${query.page}`;
   }
   return `${query.tag}_${query.date}_${query.pageSize}_${query.page}`;
 }
@@ -68,21 +76,28 @@ async function fetchHackerNewsFrontPage(args: FrontPageQuery) {
 
 function getQueryUrl(args: FrontPageQuery): string {
   const b = new QueryBuilder();
-  b.addTag(args.tag);
+  if (args.tag === "newest") {
+    // newest submissions: all stories, ordered by creation date.
+    // there is no "newest" tag on algolia, plain "story" sorted by date is it
+    b.addTag("story");
+    b.setPath("search_by_date");
+  } else {
+    b.addTag(args.tag);
+    if (args.tag !== "front_page") {
+      b.setPath("search_by_date");
+      b.addCreatedBeforeAfter({
+        after: Time.fromDateString({ dateString: args.date })
+          .setClockNow()
+          .subtract1Day()
+          .formatAsHnSeconds(),
+        before: Time.fromDateString({ dateString: args.date })
+          .setClockNow()
+          .formatAsHnSeconds(),
+      });
+    }
+  }
   b.addPageSize(args.pageSize);
   b.addPage(Number(args.page) - 1);
-  if (args.tag !== "front_page") {
-    b.setPath("search_by_date");
-    b.addCreatedBeforeAfter({
-      after: Time.fromDateString({ dateString: args.date })
-        .setClockNow()
-        .subtract1Day()
-        .formatAsHnSeconds(),
-      before: Time.fromDateString({ dateString: args.date })
-        .setClockNow()
-        .formatAsHnSeconds(),
-    });
-  }
   return b.build();
 }
 
@@ -96,7 +111,7 @@ class QueryBuilder {
     return this;
   }
 
-  addTag(tag: ApiFrontTag | ApiOtherTags) {
+  addTag(tag: string) {
     this.queryString += `tags=${tag}&`;
     return this;
   }

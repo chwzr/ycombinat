@@ -8,6 +8,7 @@ import { WidthToggle } from "./WidthToggle";
 
 const links = [
   ["/", "front"],
+  ["/newest", "new"],
   ["/ask", "ask"],
   ["/show", "show"],
   ["/search", "search"],
