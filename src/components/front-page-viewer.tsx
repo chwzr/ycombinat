@@ -23,8 +23,13 @@ export function FrontPageViewerWrapper(props: FrontPageQuery) {
   );
 }
 
+const LIVE_UPDATE_INTERVAL_MS = 30 * 1000;
+
 function PageViewer(props: FrontPageQuery) {
-  const query = useHnPage(props);
+  const [liveUpdates, setLiveUpdates] = useState(false);
+  const query = useHnPage(props, {
+    refetchInterval: liveUpdates ? LIVE_UPDATE_INTERVAL_MS : false,
+  });
   const [sortValue, setSortValue] = useState(SortOption.byPoints);
   const sorted = useFrontPageSort(query.data, sortValue);
   const { patchQueryParams } = useSetUrlQueryParams();
@@ -62,7 +67,13 @@ function PageViewer(props: FrontPageQuery) {
   return (
     <div className="flex flex-col w-full dark:text-neutral-300">
       <div className="pb-3">{dateButtons}</div>
-      <SortOptions value={sortValue} onChange={setSortValue} />
+      <SortOptions
+        value={sortValue}
+        onChange={setSortValue}
+        liveUpdates={liveUpdates}
+        onLiveUpdatesChange={setLiveUpdates}
+        lastUpdatedAt={liveUpdates ? query.dataUpdatedAt : undefined}
+      />
       <FrontPageViewer data={sorted} />
       <FrontPageFooter pageCount={query.data.nbPages} />
       <table>
@@ -203,6 +214,9 @@ const enum SortOption {
 function SortOptions(props: {
   value: SortOption | undefined;
   onChange: (value: SortOption) => void;
+  liveUpdates: boolean;
+  onLiveUpdatesChange: (value: boolean) => void;
+  lastUpdatedAt?: number;
 }) {
   const options: SortOption[] = [
     SortOption.byPoints,
@@ -221,6 +235,19 @@ function SortOptions(props: {
           onChange={(e) => props.onChange(option)}
         />
       ))}
+      <label className="ml-auto text-xs flex items-center gap-1 cursor-pointer">
+        <input
+          type="checkbox"
+          checked={props.liveUpdates}
+          onChange={(e) => props.onLiveUpdatesChange(e.target.checked)}
+        />
+        Live updates
+        {props.liveUpdates && props.lastUpdatedAt ? (
+          <span className="opacity-60">
+            · updated {new Date(props.lastUpdatedAt).toLocaleTimeString()}
+          </span>
+        ) : null}
+      </label>
     </div>
   );
 }

@@ -19,9 +19,18 @@ export type FrontPageQuery =
       page: string;
     };
 
-export function useHnPage(query: FrontPageQuery) {
+export function useHnPage(
+  query: FrontPageQuery,
+  options?: { refetchInterval?: number | false }
+) {
   const queryKey = getQueryKey(query);
-  const queryRes = useQuery(queryKey, () => fetchHackerNewsFrontPage(query));
+  const refetchInterval = options?.refetchInterval || false;
+  const queryRes = useQuery(queryKey, () => fetchHackerNewsFrontPage(query), {
+    refetchInterval,
+    // keep polling even when the tab/window is in the background,
+    // so the page is up to date when it's used as a dashboard
+    refetchIntervalInBackground: refetchInterval !== false,
+  });
   return queryRes;
 }
 
