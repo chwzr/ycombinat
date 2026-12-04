@@ -12,7 +12,10 @@ export function HighlightedLink(
   return (
     <Link
       href={props.href}
-      className={classNames("hover:underline", isActiveRoute && "underline")}
+      className={classNames(
+        "hover:underline hover:text-accent",
+        isActiveRoute && "underline"
+      )}
     >
       {props.children}
     </Link>

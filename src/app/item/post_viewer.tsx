@@ -237,15 +237,12 @@ function FilterText(props: {
   return (
     <div className="flex">
       <input
-        className="border rounded-md px-1 w-full dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100"
+        className="border rounded-md px-1 w-full border-line bg-surface text-ink"
         placeholder="Filter comments..."
         onChange={(e) => props.onChange(e.target.value)}
         value={props.value}
       />
-      <button
-        onClick={() => props.onChange("")}
-        className="-ml-6 text-neutral-400 dark:text-neutral-500"
-      >
+      <button onClick={() => props.onChange("")} className="-ml-6 text-muted">
         <XCircleIcon width={20} />
       </button>
     </div>

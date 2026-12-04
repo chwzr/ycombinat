@@ -13,7 +13,13 @@ export function RadioButton({
 }: RadioButtonProps) {
   return (
     <label className="text-xs flex items-center gap-1">
-      <input type="radio" value={value} checked={checked} onChange={onChange} />
+      <input
+        type="radio"
+        value={value}
+        checked={checked}
+        onChange={onChange}
+        className="accent-accent"
+      />
       {label}
     </label>
   );

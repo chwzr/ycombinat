@@ -75,7 +75,7 @@ function DiscussionHeader({
     </ExternalLink>
   );
   return (
-    <div className="flex flex-col text-neutral-700 dark:text-neutral-300">
+    <div className="flex flex-col text-ink">
       {submissionLink && (
         <div className="flex flex-col tiny:flex-row gap-2 items-center justify-between">
           {submissionLink}
@@ -102,9 +102,7 @@ function DiscussionHeader({
         )}
       </div>
       {story.text && <HTMLOutput className="text-xs pt-2" html={story.text} />}
-      <div className="border border-neutral-300 dark:border-neutral-700 p-2 rounded mt-1">
-        {filterOptions}
-      </div>
+      <div className="border border-line p-2 rounded mt-1">{filterOptions}</div>
     </div>
   );
 }
@@ -231,7 +229,7 @@ function CommentHeader({
     </Fragment>
   ));
   return (
-    <div className="text-neutral-500 dark:text-neutral-500 text-xs">
+    <div className="text-muted text-xs">
       <div className="flex items-center gap-2 py-1">
         <LinkToAuthor className="flex-shrink-0" author={comment.author} />
         <LinkToDiscussion

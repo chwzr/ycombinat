@@ -9,9 +9,33 @@
   font-display: swap;
 }
 
+:root {
+  --page: #ffffff;
+  --content: #f6f6ef;
+  --surface: #ffffff;
+  --line: #d4d4d4;
+  --ink: #171717;
+  --muted: #525252;
+  --accent: #6ca4f9;
+  --header: #ff6600;
+  --header-ink: #171717;
+}
+
+.dark {
+  --page: #000000;
+  --content: #000000;
+  --surface: #131417;
+  --line: #2b2d31;
+  --ink: #e7edf3;
+  --muted: #84878a;
+  --accent: #6ca4f9;
+  --header: #101114;
+  --header-ink: #e7edf3;
+}
+
 html.dark {
   color-scheme: dark;
-  background-color: #171717; /* neutral-900 */
+  background-color: #000000;
 }
 
 code {
@@ -28,18 +52,18 @@ code {
 }
 
 :is(.dark .bg-opacity-3) {
-  background-color: oklch(92.2% 0 0 / 0.01);
+  background-color: var(--surface);
   box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  border: 1px solid oklch(26.9% 0 0);
+  border: 1px solid var(--line);
 }
 
 :is(.dark .bg-opacity-3):hover:not(:has(.bg-opacity-3:hover)) {
-  background-color: oklch(20.5% 0 0);
+  background-color: #1b1d21;
 }
 
 @layer base {
   html {
-    @apply text-neutral-900 dark:text-neutral-100;
+    @apply text-ink;
   }
 
   .dark input[type="date"],
@@ -48,7 +72,7 @@ code {
   }
 
   .comment-text {
-    @apply dark:text-neutral-400;
+    @apply dark:text-muted;
   }
 }
 

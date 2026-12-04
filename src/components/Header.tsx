@@ -16,7 +16,7 @@ const links = [
 
 export function Header() {
   return (
-    <div className="bg-orange-500 dark:bg-orange-600 text-neutral-900 dark:text-neutral-100 flex flex-col px-2 py-1 w-full">
+    <div className="bg-header text-header-ink border-b border-line flex flex-col px-2 py-1 w-full">
       <InternalLink href="/">
         <span className="flex items-end gap-2">
           YCombinato <Ricon /> <JustDropTheR />
@@ -43,7 +43,7 @@ export function Header() {
 
 function JustDropTheR() {
   return (
-    <span className="text-xxs flex text-neutral-100 italic">
+    <span className="text-xxs flex text-header-ink italic">
       <ArrowLongLeftIcon width={13} />
       {"Just drop the 'r'"}
     </span>
@@ -55,7 +55,7 @@ function Ricon() {
     <div className="-ml-1 inline-block" style={{ marginBottom: -4 }}>
       <span
         style={{ transform: "rotate(70deg)" }}
-        className="text-neutral-500 dark:text-neutral-400 inline-block"
+        className="text-muted inline-block"
       >
         r
       </span>

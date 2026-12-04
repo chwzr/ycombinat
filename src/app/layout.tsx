@@ -7,15 +7,13 @@ export default function RootLayout(props: React.PropsWithChildren<{}>) {
   return (
     <html
       lang="en"
-      className="flex justify-center bg-white dark:bg-neutral-900 scroll-smooth"
+      className="flex justify-center bg-page scroll-smooth"
       suppressHydrationWarning
     >
-      <body className="w-full bg-white dark:bg-neutral-900">
+      <body className="w-full bg-page">
         <ThemeProvider>
           <Header />
-          <div className="bg-[#f6f6ef] dark:bg-neutral-900">
-            {props.children}
-          </div>
+          <div className="bg-content">{props.children}</div>
           <Footer />
         </ThemeProvider>
       </body>
